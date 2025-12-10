@@ -1,0 +1,112 @@
+import random
+
+player_name = input("Please enter your name: ")
+print(f"""A Rowdy crow swooped in!""")
+player_choices = ["Bash", "Magic", "Defend"]
+player_magic = ("fire", "ice", "lightning")
+print(f"{player_name} what will you do?")
+
+
+#players moves
+def bash():
+  global rowdy_crow
+  damage = random.randint(3, 15)
+  print(f"""{player_name} Attacked!
+   The Rowdy crow suffered {damage}HP""")
+  rowdy_crow -= damage
+  return rowdy_crow
+
+
+#rowdy crow's weakness
+rowdy_crow_weakness = player_magic[2]
+rowdy_crow_weakness_damage = random.randint(25, 40)
+
+def magic():
+  global magic_choice
+  global rowdy_crow
+  global magic_choice
+  magic_damage = random.randint(7, 20)
+  magic_choice = input(f"""Choose a magic spell!
+  {player_magic}
+  Input your magic choice here:""")
+  magic_choice = magic_choice.lower()
+  if magic_choice not in player_magic:
+    print("Not a valid magic choice!")
+  elif magic_choice == "fire":
+    print(f"""{player_name} casted a terrible flame!
+    The Rowdy Crow suffered {magic_damage}HP!!!""")
+    rowdy_crow -= magic_damage
+  elif magic_choice == "lightning":
+    print(f"""{player_name} casted a shocking thunder!!! ZAAAAAAP!
+    The Rowdy crow suffered {rowdy_crow_weakness_damage}HP""")
+    rowdy_crow -= rowdy_crow_weakness_damage
+  else:
+    print(f"""{player_name} casted a howling ice!
+    The Rowdy Crow suffered {magic_damage}HP""")
+    rowdy_crow -= magic_damage 
+ 
+#the foes moves
+
+
+def rowdy_crow_attack():
+  rowdy_crow_moves = (rowdy_crow_attack, rowdy_crow_stall)
+  global rowdy_attack
+  global rowdy_crow_attack_move
+  global player_health
+  if rowdy_crow_moves[0] == rowdy_crow_attack:
+    rowdy_attack = random.randint(8, 16)
+    rowdy_crow_attack_move = print(f""" The Rowdy crow pecked at you! {player_name} suffered {rowdy_attack}HP!!!""")
+    player_health -= rowdy_attack
+    return player_health
+
+def rowdy_crow_stall():
+  rowdy_crow_moves = (rowdy_crow_attack, rowdy_crow_stall)
+  if rowdy_crow_moves[1] == rowdy_crow_stall:
+    print(f"""The Rowdy crow is just looking at you with a grin!!!""")
+#foes moves end
+
+#player defense move
+def defense():
+  global player_defense
+  player_defense_stat = 0
+  if player_input == "Defend" and player_defense < 50:  
+    print(f"""{player_name} Shielded up!""")
+    player_defense_stat = random.randint(10, 20) 
+    player_defense += player_defense_stat
+    if player_defense > 50:
+      print(f"{player_name} defense went up to {player_defense}")
+  elif player_defense >= 50:
+    print(f"{player_name}'s defense is at {player_defense} it can't go any higher!")
+  return player_defense_stat, player_defense
+
+#player HP and foes HP
+player_health = 25
+rowdy_crow = 20
+player_defense = 30
+
+
+while player_health > 0 and rowdy_crow > 0:
+  print(player_choices)
+  player_input = input("Input your choice here: ")  
+  player_input = player_input.capitalize()
+  if player_input not in player_choices:
+    print("You need to type in a valid input!")
+    continue
+  elif player_input == "Bash":
+    bash()
+  elif player_input == "Magic":
+    magic()
+  else:
+    defense()
+#the foes turn
+  if rowdy_crow > 0:
+    random.choice((rowdy_crow_attack, rowdy_crow_stall))()
+
+
+#checking to see if the player has won or lost
+if player_health <= 0:
+  print(f""".........
+  {player_name} was knocked out!........""")
+else:
+  print("The Rowdy Crow became normal again!")
+  print("YOU WON!!!")
